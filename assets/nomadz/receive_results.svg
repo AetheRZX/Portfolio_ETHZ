@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" width="960" height="488" font-family="Work Sans, Segoe UI, Arial, sans-serif"><rect width="960" height="488" fill="#fff"/>
+<text x="28.0" y="42.0" font-size="22" fill="#111111" text-anchor="start" font-weight="600">Passes received, 200 tries per test (MuJoCo)</text>
+<text x="214.0" y="105.0" font-size="19" fill="#555555" text-anchor="end" font-weight="400">Softer contact</text>
+<rect x="230.0" y="82.0" width="610.0" height="34.0" rx="4" fill="#f1f3f6"/>
+<rect x="230.0" y="82.0" width="542.9" height="34.0" rx="4" fill="#26324f"/>
+<text x="854.0" y="106.0" font-size="20" fill="#111111" text-anchor="start" font-weight="600">89%</text>
+<text x="214.0" y="161.0" font-size="19" fill="#555555" text-anchor="end" font-weight="400">Slippery floor</text>
+<rect x="230.0" y="138.0" width="610.0" height="34.0" rx="4" fill="#f1f3f6"/>
+<rect x="230.0" y="138.0" width="536.8" height="34.0" rx="4" fill="#26324f"/>
+<text x="854.0" y="162.0" font-size="20" fill="#111111" text-anchor="start" font-weight="600">88%</text>
+<text x="214.0" y="217.0" font-size="19" fill="#555555" text-anchor="end" font-weight="400">Normal setup</text>
+<rect x="230.0" y="194.0" width="610.0" height="34.0" rx="4" fill="#f1f3f6"/>
+<rect x="230.0" y="194.0" width="518.5" height="34.0" rx="4" fill="#26324f"/>
+<text x="854.0" y="218.0" font-size="20" fill="#111111" text-anchor="start" font-weight="600">85%</text>
+<text x="214.0" y="273.0" font-size="19" fill="#555555" text-anchor="end" font-weight="400">Stronger motors</text>
+<rect x="230.0" y="250.0" width="610.0" height="34.0" rx="4" fill="#f1f3f6"/>
+<rect x="230.0" y="250.0" width="506.3" height="34.0" rx="4" fill="#26324f"/>
+<text x="854.0" y="274.0" font-size="20" fill="#111111" text-anchor="start" font-weight="600">83%</text>
+<text x="214.0" y="329.0" font-size="19" fill="#555555" text-anchor="end" font-weight="400">Weaker motors</text>
+<rect x="230.0" y="306.0" width="610.0" height="34.0" rx="4" fill="#f1f3f6"/>
+<rect x="230.0" y="306.0" width="500.2" height="34.0" rx="4" fill="#26324f"/>
+<text x="854.0" y="330.0" font-size="20" fill="#111111" text-anchor="start" font-weight="600">82%</text>
+<text x="214.0" y="385.0" font-size="19" fill="#555555" text-anchor="end" font-weight="400">Grippy floor</text>
+<rect x="230.0" y="362.0" width="610.0" height="34.0" rx="4" fill="#f1f3f6"/>
+<rect x="230.0" y="362.0" width="475.8" height="34.0" rx="4" fill="#26324f"/>
+<text x="854.0" y="386.0" font-size="20" fill="#111111" text-anchor="start" font-weight="600">78%</text>
+<text x="214.0" y="441.0" font-size="19" fill="#555555" text-anchor="end" font-weight="400">60 ms motor delay</text>
+<rect x="230.0" y="418.0" width="610.0" height="34.0" rx="4" fill="#f1f3f6"/>
+<rect x="230.0" y="418.0" width="427.0" height="34.0" rx="4" fill="#d9772b"/>
+<text x="854.0" y="442.0" font-size="20" fill="#111111" text-anchor="start" font-weight="600">70%</text></svg>

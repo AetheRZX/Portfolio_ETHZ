@@ -221,6 +221,11 @@ footer { text-align: center; color: var(--faint); font-size: 13px; padding: 30px
   .psec { margin-top: 48px; }
   .stack .btn { width: 100%; max-width: 280px; }
 }
+/* wide pipeline charts: scroll sideways on phones instead of shrinking the text */
+@media (max-width: 720px) {
+  .media:has(img[src$="pipeline.svg"]) { overflow-x: auto; }
+  .pics .media img[src$="pipeline.svg"] { width: 820px; max-width: none; max-height: none; }
+}
 @media (max-width: 420px) {
   .pill a { padding: 6px 9px; }
 }

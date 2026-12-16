@@ -34,12 +34,75 @@ const PROFILE = {
 const PROJECTS = [
   /* ================================================================== */
   {
+    id: "vision",
+    title: "Reliable Indoor Localization",
+    year: "2026",
+    tag: "Computer vision · ETH VAMR",
+    links: [],
+    intro: "Outside, GPS tells your phone where it is. Walk into a building and that is gone, yet a robot or AR glasses need to know their position within a few centimeters. For our vision course project, we built a localizer that finds a phone in a room it has seen before. And when it isn't sure, it says so instead of guessing.",
+    sections: [
+      {
+        h: "Confidently Wrong",
+        text: "Being lost is fine. Being lost while 98% sure that you're not is how a robot drives into a wall. In the example below, the normal localizer is 4.4 m off and 98% confident. Ours is also wrong here, but it knows it and reports 0%. That is what we wanted, a localizer that is honest.",
+        media: ["confident.png"],
+        caption: "Top view of a simulated room. The star is the true position and the cross is what each localizer reported.",
+      },
+      {
+        h: "How It Finds Itself",
+        text: "The map is a 3D scene graph, basically a list of the objects in the room and where they are. Then you give it a short video. An image model called DINOv2 looks at every small patch of the picture and asks which object of the map this could be.<br><br>After that comes a particle filter, which is a fancy name for guessing a lot. It throws thousands of guesses into the room, like maybe I'm here and looking that way, and scores each one by how well it fits what the camera sees. Bad guesses disappear, good ones get copied, and after a few frames they gather around one spot. The tighter they gather, the more confident the answer.",
+        media: ["idea_pipeline.svg"],
+        caption: "The first version of our localizer. Orange is the part we added.",
+      },
+      {
+        h: "Our First Idea",
+        text: "Here is the problem. The map itself was built by a moving camera that drifts. If the camera was half a meter off while it passed the table, then the two chairs next to it are half a meter off too. A normal localizer sees three objects that agree and gets very confident, even though it is really one mistake counted three times.<br><br>So we modeled that objects seen together are wrong together. The localizer tries a few versions of the map, each with the objects shifted a bit differently, and only gets confident if the answer holds in all of them. It is also very compact. For a map of 201 elements we store 1,081 numbers instead of 323,610.",
+        media: ["scene_graph.png"],
+        caption: "Building the scene graph of a room with Hydra. Each colored dot is an object.",
+      },
+      {
+        h: "Then We Tried Real Rooms",
+        text: "In simulation it looked promising. Then we tested it on 209 real rooms it had never seen, and it made 52 mistakes where the plain map made 48. So no real improvement, and a bit painful after all that math.<br><br>But looking at the failures taught us much more than a good number would have. Map drift wasn't the main problem. Blank walls were! The matcher had to pick some object for every patch of the image, so a piece of white wall became a cabinet. Once we let walls be walls, correct poses on one set of validation rooms went from 79 to 98 out of 150.",
+      },
+      {
+        h: "Snapping to the Room",
+        text: "The next big step came from depth. Once you have a rough guess of where you are, you can take the depth image and slide it until it clicks onto the 3D model of the room, like two puzzle pieces. On a public benchmark this took the typical error from <b>12 cm down to 2 cm</b>. We wrote this part in C++ and it takes about 4 ms per frame on a Samsung Galaxy S24+. The first guess still comes from a neural network on a computer.",
+        media: ["alignment.svg"],
+        caption: "7-Scenes benchmark, measured against its depth-based reference.",
+      },
+      {
+        h: "Learning to Say I Don't Know",
+        text: "A perfect fit can still be wrong. Point your phone at a blank wall and the depth fits perfectly, but you could slide along that wall forever and it would still fit. On stairs, every step looks like the one before.<br><br>So we use two judges. One checks if the shape of the room really pins down the position, and the other checks if similar photos of the room agree with each other. Both have to say yes, and either one can veto.<br><br>The combined score is then calibrated on recordings where we know the truth, so it becomes an honest probability. Above 0.90 we use the answer to correct the phone's position. Below that we say I don't know, and the phone keeps relying on its own motion tracking until it sees something better.",
+        media: ["confidence_pipeline.svg"],
+        caption: "How every single frame is judged. Orange is where the two judges meet.",
+      },
+      {
+        h: "Does It Know When It's Wrong?",
+        text: "On 1,000 frames from new recordings it answered about half of them, and only <b>8 of those 501 answers were wrong</b>. We'll happily take the silence on the other half.<br><br>One thing I found fascinating is that the benchmark has two versions of the truth, one from depth and one from photos, and they disagree by a few centimeters. Against the other one, most of our answers miss the 5 cm limit. At this level, even the answer key isn't certain.",
+        media: ["abstain.svg"],
+        narrow: true,
+        caption: "Correct means within 5 cm and 5° of the depth-based reference. This test used the large model on a computer.",
+      },
+      {
+        h: "Trying It at Home",
+        text: "Benchmarks are nice, but does it work in a normal room with a normal phone? We taped four printed markers around a room to get the scale right, walked around to build the map, then took every marker down and walked again. On that second walk, the typical error was <b>4.1 cm, about two fingers wide</b>, and 95% of the frames were within 10 cm. Not a single frame got lost.",
+        media: ["home.svg"],
+        narrow: true,
+        caption: "Recorded on the S24+ and evaluated afterwards on a computer, with no retraining for the room.",
+      },
+      {
+        h: "The Very Strict Security Guard",
+        text: "Then we ran it live on the phone. The alignment worked well on about three quarters of the frames and took 14.5 ms. And our honest localizer rejected every single one of them!<br><br>It is like a security guard who trained in one office building and now stands in front of an apartment. Nothing looks familiar, so nobody gets in. It is the safe way to fail, but not a very useful one. The geometry carries over to a new room right away, while the confidence has to be calibrated again for a new place and a new camera.<br><br>The good news is that it works live now! A video is coming here very soon.",
+      },
+    ],
+  },
+  /* ================================================================== */
+  {
     id: "nomadz",
     title: "Humanoid Skills for RoboCup: Video to Robot",
     year: "2026",
     tag: "Robot learning · NomadZ",
     links: [],
-    intro: "With NomadZ, ETH's RoboCup humanoid team, I train reinforcement-learning controllers for the Booster K1 humanoid, from walking and kicking to whole-body motions learned from a video of a person, and deploy them on the robot.",
+    intro: "With NomadZ, ETH's RoboCup humanoid team, I train reinforcement-learning controllers for the Booster K1 humanoid, from walking and kicking to whole-body motions learned from a video of a person, and deploy them on the robot. My latest ones pass the ball to a teammate and stop a pass that comes back.",
     sections: [
       { h: "A Humanoid That Plays Football", text: "", media: ["hero.mp4"], caption: "First hardware demo on the Booster K1." },
       {
@@ -61,7 +124,73 @@ const PROJECTS = [
       },
       {
         h: "Kicking with Adversarial Motion Priors",
-        text: "For running, dribbling and kicking I combine PPO with Adversarial Motion Priors. A discriminator rewards the robot for moving like human reference clips, so it learns a natural, stable kick instead of an odd motion that only works in simulation. The policies run on the robot through ROS 2 with vision feedback. Next up, I am training a passing skill in simulation before moving it to the real robot.",
+        text: "For running, dribbling and kicking I combine PPO with Adversarial Motion Priors. A discriminator rewards the robot for moving like human reference clips, so it learns a natural, stable kick instead of an odd motion that only works in simulation. The kicking policy runs on the robot through ROS 2 with vision feedback.",
+      },
+      {
+        h: "Teaching It to Pass",
+        text: "Shooting is fun, but football is a team sport. My first idea was to simply reuse the shooting kick for passing. Bad idea! The ball flew off too fast and too scattered for any teammate to stop it. A good pass has to arrive slowly and accurately, 1 to 4 m away, in any direction.<br><br>So I went back to how people do it, with the inside of the foot. I took five human passes from motion capture and retargeted them to the K1, the same way as the tennis serve. With slowed down and mirrored copies, those five passes became 28 clips.",
+        media: ["pass_human.mp4"],
+        narrow: true,
+        caption: "A human inside-foot pass replayed on the K1. No physics and no ball yet.",
+      },
+      {
+        h: "From Copying to Passing",
+        text: "First, a policy learns to copy the clips without any ball. Then I fine-tune it with the ball, the target and a small plan of how the foot should meet the ball. The new inputs start at zero weight, so on day one it is still just the copycat, and it slowly learns that the ball matters.",
+        media: ["pass_pipeline.svg"],
+        caption: "The top row is training. The second row is what happens in the game, and orange is the pass policy itself.",
+      },
+      {
+        h: "Putting It in a Game",
+        text: "How hard should it kick? I measured how the ball slows down as it rolls and turned that around to get the right kick speed for each distance. In a real game the ball is also never conveniently at your feet, so our team's walking policy first brings the robot to the right spot. Only when it stands within 5 cm and 5° of where it should be, and stays there for a moment, does my pass policy take over.",
+        media: ["pass_walkup.mp4"],
+        narrow: true,
+        caption: "The teammate is behind the robot, so it walks around the ball first and then passes 1.9 m.",
+      },
+      {
+        h: "Don't Just Trust the Number",
+        text: "At one point the success rate went up and I was very happy, until I watched the videos. The robot was crouching with its arms up in the air! It had found a strange but stable pose that happened to score well. I added a reward for staying upright like the human in the clip, it stood up again, and the success rate went up too. Since then I always watch the robot, not just the number.",
+      },
+      {
+        h: "So How Good Is It?",
+        text: "I train in Isaac Lab and test in MuJoCo, a simulator the policy has never trained in. From the starting pose, a teammate could reach <b>89.5% of 5,000 passes</b>. With the full walk up, in any direction, it is <b>75% of 4,000 passes</b> without a single fall. Landing the ball softly inside a 0.5 m circle is much harder, and that works 41% of the time with the walk up.<br><br>The walk up is where most of it goes wrong. The walking policy was never taught to stop at an exact spot, so about 17% of the attempts never get close enough to kick.",
+        media: ["pass_results.svg"],
+        narrow: true,
+        caption: "Grey is the shooting kick I started from. Blue is the pass policy.",
+      },
+      {
+        h: "",
+        text: "",
+        media: ["pass_short.mp4", "pass_behind.mp4", "pass_long.mp4", "pass_soft.mp4"],
+        cols: 2,
+        caption: "A short pass, a pass to someone behind it, a 3.9 m pass, and one that was too soft and stopped 0.66 m short (bottom right).",
+      },
+      {
+        h: "Keep Your Eyes on the Ball",
+        text: "Every coach says it, and it turns out to be true for robots. I looked at 2,160 of my shooting kicks in simulation with the real camera's field of view. When the ball is right in front of the feet, the robot sees it only about a third of the time. And when it didn't see the ball just before contact, the kick was off by 45° instead of 14.5°, so three times worse.<br><br>To be fair, this is a correlation. The kicks where the ball is hidden are also the awkward ones. Still, it made me very curious about robots that decide for themselves where to look.",
+        media: ["gaze.svg"],
+      },
+      {
+        h: "Receiving the Pass",
+        text: "A pass is only half the story, because someone has to stop it. Here the ball comes from 2 to 6 m away, up to 1.5 m to the side, and the robot only knows about it through its head camera.<br><br>In training, every try starts with a random pass. The simulated camera is made imperfect on purpose, with noise and a 4 m range, and the policy gets the last 10 times it saw the ball so it can work out by itself where the ball is going. It controls all 22 joints, including the head. 70% of the reward is for the job itself, so getting in the way, stopping the ball and staying calm. The other 30% is Adversarial Motion Priors again, so that it moves like someone walking and sidestepping and not like a crab.",
+        media: ["receive_pipeline.svg"],
+        caption: "How the receiving policy is trained. Orange is the policy.",
+      },
+      {
+        h: "It Took a Few Tries",
+        text: "Getting there was quite funny. The first version let the ball roll past and then calmly walked after it. So I added a penalty for missing. The next one stood perfectly in line with the ball, and the ball rolled right between its legs. So I rewarded having a foot on the ball's path and not just the body. Then the legs got jittery, so I made it smoother. Now it receives <b>85% of the passes</b> in about 2.2 s.",
+        media: ["receive.mp4"],
+        narrow: true,
+        caption: "Five passes in a row in MuJoCo.",
+      },
+      {
+        h: "Does It Hold Up?",
+        text: "Simulation is always a bit too kind, so I tried to break it by changing the floor, the motors and the contact. It handles most of that well. What hurts is delay. If the motors react 60 ms late, it drops to 70%, which makes sense when you only have a second or two to get your foot in the way.",
+        media: ["receive_results.svg"],
+        narrow: true,
+      },
+      {
+        h: "What's Next",
+        text: "Passing and receiving only live in simulation for now. Next I want to train with random delays so the policies are ready for real motors, make the walk up and the pass one smooth motion, and then do the part I'm most excited about, two robots passing to each other on the real field.",
       },
     ],
   },
@@ -465,29 +594,41 @@ for neighbor in nearby.tolist():
     id: "warehouse",
     title: "Multi-Robot Warehouse Coordination",
     year: "2026",
-    tag: "Multi-robot planning · in progress",
-    cover: "scenario_3.svg",
+    tag: "Multi-robot planning · ETH",
+    cover: "cover.png",
     links: [],
-    intro: "A fleet of warehouse robots has to pick up packages and deliver them to drop-off points, without ever talking to each other once they start moving. Each robot only sees what its own short-range LiDAR can reach. <b>This project is in progress.</b> The problem and my planned approach are below, and simulation results are coming soon.",
+    intro: "Imagine a warehouse full of robots that all have to work together, but once they start moving, nobody is allowed to talk. That was the final project of our planning course at ETH. Our fleet delivers every package in all the public scenarios without a single collision.",
     sections: [
-      { h: "Scenario Map", text: "", media: ["scenario_3.svg"], narrow: true, caption: "The hardest official scenario, with 3 robots, 12 packages, 3 drop-off points and shelves in the way." },
       {
-        h: "Problem Setup",
-        text: "Each robot is a differential-drive base, steered only by its left and right wheel speeds. At the start, a global planner sees the whole map and may send each robot one message. After that, every robot is on its own. It gets new wheel commands every 0.1 s, sees only obstacles and other robots within a 5 m LiDAR range (partly blocked by shelves), and can't coordinate by radio.<br><br>The score makes the trade-offs explicit, with +100 per delivered package, −500 per collision, a bonus for finishing early, and penalties for distance, wheel effort, slow per-step computation (over 0.1 s) and slow global planning (over 60 s).",
+        h: "Four Robots, Zero Words",
+        text: "",
+        media: ["fleet.mp4"],
+        narrow: true,
+        caption: "Four robots sharing narrow aisles, shown at twice the speed. All 6 packages are delivered after 15.6 s.",
       },
       {
-        h: "Scenarios",
-        text: "The official test maps range from a single robot clearing five packages to four robots sharing narrow aisles.",
-        media: ["scenario_1.svg", "scenario_2.svg"],
-        caption: "One robot with 5 packages and 2 drop-offs (left), and four robots with 6 packages and 2 drop-offs (right).",
+        h: "The Rules",
+        text: "Every package has a price on it, and the price drops the longer you take. Some packages belong to one specific robot (same color in the video), and it counts for nothing if another robot delivers it. The yellow ones are up for grabs. Some robots can carry two packages and others only one.<br><br>Before the start, a planner sees the whole map and may send one single message to everyone. After that each robot is on its own, with a 5 m LiDAR and no radio. Crash and you lose 500 points, and the broken robot stays there and blocks the way for the others.",
       },
       {
-        h: "Planned Approach",
-        text: "<b>Global planning, once.</b> Assign packages to robots and order each robot's pickups and drop-offs, then plan routes on a roadmap of the free space. Because the robots can't talk later, conflicts must be resolved now, by staggering routes in time or reserving aisles.<br><br><b>Local control, every 0.1 s.</b> Each robot tracks its route and converts the desired forward and turning speed into wheel speeds. It avoids anything unexpected in its LiDAR view, and follows simple right-of-way rules so two robots meeting in an aisle never deadlock.",
+        h: "One Message Has to Be Enough",
+        text: "Since nobody can talk later, every argument has to be settled before anyone moves. So we put almost all of the thinking into that one message.<br><br>First, we compute the shortest paths, cutting as tightly around the shelves as the size of the robot allows. Then comes the puzzle of who takes what and in which order. There are far too many combinations to check them all, so the planner starts with a decent split and keeps improving it by swapping packages between robots, changing the order, or making an extra stop at a drop-off when a valuable package is on board.",
+        media: ["pipeline.svg"],
+        caption: "Everything in the top row happens before the robots start. Orange is what keeps them from crashing.",
       },
       {
-        h: "Status",
-        text: "In progress. Results, simulation videos and what I learned will be added here once the implementation is done.",
+        h: "A Timetable, Like for Trains",
+        text: "The best routes on paper are useless if two robots meet in the middle of an aisle, because they can't squeeze past each other. So we treat the aisles like train tracks. Each robot books its space second by second, and the next one has to plan around those bookings. It can slow down, wait, or even back up a little to let someone through. We also try different orders of who gets to go first, because sometimes letting the slow one pass first is faster for everyone.",
+      },
+      {
+        h: "Wait, They Don't Even Look?",
+        text: "This is the part I find funny. We started with robots that steer around each other using their LiDAR, like you would expect. But the timetable got so precise that the message now contains the exact wheel speeds for every tenth of a second. The robots just close their eyes and follow the beat, like dancers who know the choreography. The LiDAR version is still there as a backup for when no safe timetable can be found.<br><br>To be honest, this only works because the simulator is perfect. On a real floor the wheels slip and the dance falls apart after a few meters, so a real warehouse would need both, the timetable for the big picture and the eyes to correct it on the way.",
+      },
+      {
+        h: "Results",
+        text: "We ran the final version on all the public scenarios. One robot delivers its 5 packages in 28.2 s, four robots deliver 6 packages in 15.6 s, and three robots in the open map deliver 12 packages in 21.5 s. <b>No collisions and no package left behind</b>. The planning took between 10 and 27 s on my computer, well within the 60 s we were allowed.",
+        media: ["open.mp4", "single.mp4"],
+        caption: "Three robots with 12 packages in the open map (left) and one robot on its own (right), both at twice the speed.",
       },
     ],
   },
@@ -497,14 +638,6 @@ for neighbor in nearby.tolist():
    Short entries with no project page. Optional picture: img: "file.png" (in assets/other/).
    Optional link: link: "https://..." */
 const OTHER_PROJECTS = [
-  {
-    id: "scenegraph",
-    img: "scenegraph.jpg",
-    title: "Reliable Indoor Localization",
-    where: "ETH Zurich · in progress",
-    year: "2026",
-    text: "Objects mapped from the same camera poses share errors, which makes localization overconfident. I'm extending SG2Loc with a compact model of that shared uncertainty, using Hydra scene graphs.",
-  },
   {
     id: "swag",
     img: "swag.jpg",

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" font-family="Work Sans, Segoe UI, Arial, sans-serif"><rect width="960" height="320" fill="#fff"/>
+<text x="28.0" y="42.0" font-size="22" fill="#111111" text-anchor="start" font-weight="600">Passes a teammate could reach (MuJoCo)</text>
+<text x="294.0" y="105.0" font-size="19" fill="#555555" text-anchor="end" font-weight="400">Old shooting kick</text>
+<rect x="310.0" y="82.0" width="530.0" height="34.0" rx="4" fill="#f1f3f6"/>
+<rect x="310.0" y="82.0" width="339.2" height="34.0" rx="4" fill="#a9b1c0"/>
+<text x="854.0" y="106.0" font-size="20" fill="#111111" text-anchor="start" font-weight="600">64%</text>
+<text x="294.0" y="161.0" font-size="19" fill="#555555" text-anchor="end" font-weight="400">Walk up, then pass anywhere</text>
+<rect x="310.0" y="138.0" width="530.0" height="34.0" rx="4" fill="#f1f3f6"/>
+<rect x="310.0" y="138.0" width="397.5" height="34.0" rx="4" fill="#26324f"/>
+<text x="854.0" y="162.0" font-size="20" fill="#111111" text-anchor="start" font-weight="600">75%</text>
+<text x="294.0" y="217.0" font-size="19" fill="#555555" text-anchor="end" font-weight="400">Kick only, unseen motions</text>
+<rect x="310.0" y="194.0" width="530.0" height="34.0" rx="4" fill="#f1f3f6"/>
+<rect x="310.0" y="194.0" width="425.1" height="34.0" rx="4" fill="#26324f"/>
+<text x="854.0" y="218.0" font-size="20" fill="#111111" text-anchor="start" font-weight="600">80.2%</text>
+<text x="294.0" y="273.0" font-size="19" fill="#555555" text-anchor="end" font-weight="400">Kick only</text>
+<rect x="310.0" y="250.0" width="530.0" height="34.0" rx="4" fill="#f1f3f6"/>
+<rect x="310.0" y="250.0" width="474.4" height="34.0" rx="4" fill="#26324f"/>
+<text x="854.0" y="274.0" font-size="20" fill="#111111" text-anchor="start" font-weight="600">89.5%</text></svg>

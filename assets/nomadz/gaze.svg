@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" font-family="Work Sans, Segoe UI, Arial, sans-serif"><rect width="1000" height="420" fill="#fff"/>
+<text x="250.0" y="42.0" font-size="21" fill="#111111" text-anchor="middle" font-weight="600">How often the ball is in view</text>
+<text x="250.0" y="68.0" font-size="17" fill="#555555" text-anchor="middle" font-weight="400">by distance in front of the robot</text>
+<rect x="52.2" y="267.5" width="88.9" height="92.5" rx="4" fill="#d9772b"/>
+<text x="96.7" y="257.5" font-size="21" fill="#111111" text-anchor="middle" font-weight="600">37%</text>
+<text x="96.7" y="386.0" font-size="17" fill="#555555" text-anchor="middle" font-weight="400">20 to 35 cm</text>
+<rect x="205.5" y="160.0" width="88.9" height="200.0" rx="4" fill="#26324f"/>
+<text x="250.0" y="150.0" font-size="21" fill="#111111" text-anchor="middle" font-weight="600">80%</text>
+<text x="250.0" y="386.0" font-size="17" fill="#555555" text-anchor="middle" font-weight="400">35 to 50 cm</text>
+<rect x="358.9" y="137.5" width="88.9" height="222.5" rx="4" fill="#26324f"/>
+<text x="403.3" y="127.5" font-size="21" fill="#111111" text-anchor="middle" font-weight="600">89%</text>
+<text x="403.3" y="386.0" font-size="17" fill="#555555" text-anchor="middle" font-weight="400">50 to 70 cm</text>
+<line x1="20.0" y1="360.0" x2="480.0" y2="360.0" stroke="#c5cbd6" stroke-width="1.5"/>
+<text x="755.0" y="42.0" font-size="21" fill="#111111" text-anchor="middle" font-weight="600">Median kick direction error</text>
+<text x="755.0" y="68.0" font-size="17" fill="#555555" text-anchor="middle" font-weight="400">ball seen in the last 0.3 s before contact?</text>
+<rect x="599.5" y="137.0" width="96.0" height="223.0" rx="4" fill="#d9772b"/>
+<text x="647.5" y="127.0" font-size="21" fill="#111111" text-anchor="middle" font-weight="600">45.5°</text>
+<text x="647.5" y="386.0" font-size="17" fill="#555555" text-anchor="middle" font-weight="400">Not seen</text>
+<text x="647.5" y="407.0" font-size="17" fill="#555555" text-anchor="middle" font-weight="400">(174 kicks)</text>
+<rect x="814.5" y="288.9" width="96.0" height="71.1" rx="4" fill="#26324f"/>
+<text x="862.5" y="278.9" font-size="21" fill="#111111" text-anchor="middle" font-weight="600">14.5°</text>
+<text x="862.5" y="386.0" font-size="17" fill="#555555" text-anchor="middle" font-weight="400">Seen</text>
+<text x="862.5" y="407.0" font-size="17" fill="#555555" text-anchor="middle" font-weight="400">(1,429 kicks)</text>
+<line x1="540.0" y1="360.0" x2="970.0" y2="360.0" stroke="#c5cbd6" stroke-width="1.5"/></svg>

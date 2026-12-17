@@ -202,7 +202,7 @@ const PROJECTS = [
     year: "2026",
     tag: "Robot learning · ETH CVG",
     links: [],
-    intro: "At ETH's Computer Vision and Geometry Group, I built a system where two operators wearing Meta Quest 3 headsets each control a bimanual robot station in Isaac Sim and hand objects to each other. I used it to collect 600+ demonstrations and train imitation-learning policies to do the handover on their own.",
+    intro: "At ETH's Computer Vision and Geometry Group, I built a system where two operators wearing Meta Quest 3 headsets each control a bimanual robot station in Isaac Sim and hand objects to each other. I used it to collect 200+ demonstrations and train imitation-learning policies to do the handover on their own.",
     sections: [
       { h: "Teleoperation in Virtual Reality", text: "", media: ["hero.mp4"], caption: "Teleoperating Franka FR3 arms with ORCA dexterous hands in Isaac Sim through the Quest 3." },
       {

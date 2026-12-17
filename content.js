@@ -54,6 +54,13 @@ const PROJECTS = [
         text: "I walked through my room once to build a 3D map. After that, the phone compares what its depth sensor sees with that map and corrects its own position, again and again. One correction takes only <b>4.7 ms</b>, measured over 1,393 live updates. A quick photo match on a laptop gives it the starting point, and from there everything runs on the phone.<br><br>It matters because a phone that only tracks its own motion slowly drifts away. Here, the typical correction had grown to 23 cm, and our localizer kept pulling it back onto the map. Green means it is sure of where it is. When I move too fast or point it at a blank wall, it turns orange and waits for a better view.",
       },
       {
+        h: "Where It Started",
+        text: "Our first version used a 3D scene graph, basically a list of the objects in the room and where they are. A particle filter, which is a fancy name for guessing a lot, throws thousands of guesses into the room and keeps the ones that fit what the camera sees.<br><br>Our idea was that objects mapped together drift together, so the localizer should try a few versions of the map before it gets confident. We made this very compact, storing 1,081 numbers instead of 323,610 for a map of 201 elements.<br><br>Objects tell you roughly where you are, but we wanted centimeters. So we kept the goal of a localizer that is honest about what it knows, and rebuilt the rest around photos and depth. The next sections show how that works.",
+        media: ["idea_pipeline.svg", "scene_graph.png"],
+        cols: 1,
+        caption: "The first version of our localizer, and the scene graph of a room built with Hydra. Each colored dot is an object.",
+      },
+      {
         h: "From 12 cm to 2 cm",
         text: "It works in two steps. First, a neural network compares the new photo with the most similar photos of the room and makes a first guess. Then we take the depth image and slide it until it clicks onto the 3D model of the room, like two puzzle pieces.<br><br>That click makes all the difference. On a public benchmark the typical error went from <b>12 cm down to 2 cm</b>, and the share of frames within 5 cm and 5° went from 17% to <b>90%</b>. We wrote this part in C++, and it takes about 4 ms per frame on the phone.",
         media: ["alignment.svg"],
@@ -87,11 +94,8 @@ const PROJECTS = [
         caption: "Recorded on the S24+ and evaluated afterwards on a computer. Blue is the path I walked.",
       },
       {
-        h: "Where It Started",
-        text: "Our first version used a 3D scene graph, basically a list of the objects in the room and where they are. A particle filter, which is a fancy name for guessing a lot, throws thousands of guesses into the room and keeps the ones that fit what the camera sees.<br><br>Our idea was that objects mapped together drift together, so the localizer should try a few versions of the map before it gets confident. We made this very compact, storing 1,081 numbers instead of 323,610 for a map of 201 elements. From there we moved to photos and depth to get down to centimeters, and we kept the goal of a localizer that is honest about what it knows.",
-        media: ["idea_pipeline.svg", "scene_graph.png"],
-        cols: 1,
-        caption: "The first version of our localizer, and the scene graph of a room built with Hydra. Each colored dot is an object.",
+        h: "What's Next",
+        text: "Two things are left on my list. The first guess still comes from a laptop, and I want the phone to do that by itself too. I also want to bring the two judges to the live version, so the phone can tell you how sure it is with an honest number and not only with a color.<br><br>After that, I would love to put it on a robot. A humanoid that always knows where it is, and admits when it doesn't, sounds like a good teammate to me.",
       },
     ],
   },
